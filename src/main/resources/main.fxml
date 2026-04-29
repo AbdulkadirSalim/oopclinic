@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.*?>
+<?import java.lang.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.clinic.ui.MainController" spacing="10" style="-fx-background-color: #f5f5f5;">
+    
+    <!-- Header -->
+    <HBox style="-fx-background-color: #2c3e50; -fx-padding: 15;" alignment="CENTER">
+        <Label text="🏥 Clinic Appointment System" 
+               style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    </HBox>
+    
+    <!-- Tab Pane for different features -->
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        
+        <!-- Tab 1: Register Patient -->
+        <Tab text="📋 Register Patient">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Register New Patient" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Patient Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="patientNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                               promptText="Enter patient name" prefWidth="250"/>
+                    
+                    <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <DatePicker fx:id="patientDobPicker" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                                promptText="Select date of birth" prefWidth="250"/>
+                    
+                    <Label text="Gender:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <ComboBox fx:id="genderComboBox" GridPane.columnIndex="1" GridPane.rowIndex="2" 
+                              promptText="Select gender" prefWidth="250"/>
+                </GridPane>
+                
+                <HBox spacing="10">
+                    <Button text="Register Patient" onAction="#registerPatient" 
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Clear" onAction="#clearPatientForm" 
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                </HBox>
+                
+                <Label fx:id="patientMessageLabel" text="" style="-fx-font-size: 14;"/>
+                
+                <!-- Patient List -->
+                <Label text="Registered Patients" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <TableView fx:id="patientTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="ID" prefWidth="50"/>
+                        <TableColumn text="Name" prefWidth="200"/>
+                        <TableColumn text="Date of Birth" prefWidth="120"/>
+                        <TableColumn text="Gender" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <!-- Tab 2: View Doctors and Availability -->
+        <Tab text="👨‍⚕️ Doctors &amp; Availability">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Doctors and Their Availability" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <!-- Doctor List -->
+                <Label text="All Doctors" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <TableView fx:id="doctorTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="ID" prefWidth="50"/>
+                        <TableColumn text="Name" prefWidth="200"/>
+                        <TableColumn text="Specialization" prefWidth="200"/>
+                    </columns>
+                </TableView>
+                
+                <!-- Doctor Availability -->
+                <Label text="Doctor Availability (Next 30 Days)" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <TableView fx:id="availabilityTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Doctor" prefWidth="200"/>
+                        <TableColumn text="Date" prefWidth="120"/>
+                        <TableColumn text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <!-- Tab 3: Book Appointment -->
+        <Tab text="📅 Book Appointment">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Book an Appointment" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Select Patient:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="patientComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                              promptText="Select patient" prefWidth="300"/>
+                    
+                    <Label text="Select Doctor:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="doctorComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                              promptText="Select doctor" prefWidth="300"/>
+                    
+                    <Label text="Select Date:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <DatePicker fx:id="appointmentDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" 
+                                promptText="Select appointment date" prefWidth="300"/>
+                </GridPane>
+                
+                <HBox spacing="10">
+                    <Button text="Check Availability" onAction="#checkAvailability" 
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    <Button text="Book Appointment" onAction="#bookAppointment" 
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Clear" onAction="#clearAppointmentForm" 
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                </HBox>
+                
+                <Label fx:id="appointmentMessageLabel" text="" style="-fx-font-size: 14;"/>
+                
+                <!-- Available Dates for Selected Doctor -->
+                <Label text="Available Dates for Selected Doctor" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <ListView fx:id="availableDatesListView" prefHeight="150"/>
+            </VBox>
+        </Tab>
+        
+        <!-- Tab 4: View All Appointments -->
+        <Tab text="📊 All Appointments">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="All Booked Appointments" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <Button text="Refresh Appointments" onAction="#refreshAppointments" 
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                </HBox>
+                
+                <TableView fx:id="appointmentTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Appointment ID" prefWidth="100"/>
+                        <TableColumn text="Patient Name" prefWidth="180"/>
+                        <TableColumn text="Doctor Name" prefWidth="180"/>
+                        <TableColumn text="Date" prefWidth="120"/>
+                        <TableColumn text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+    
+    <!-- Status Bar -->
+    <HBox style="-fx-background-color: #34495e; -fx-padding: 10;" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: white;"/>
+    </HBox>
+</VBox>
